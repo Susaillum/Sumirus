@@ -88,8 +88,8 @@ nav a:focus-visible{outline:3px solid #e0484e}
 #legacy{display:none;margin-bottom:16px}
 </style>
 <section id="login"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true" style="margin:0 auto"><path d="M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z" fill="currentColor"/><circle cx="23" cy="34" r="7" fill="var(--bg)"/><circle cx="41" cy="34" r="7" fill="var(--bg)"/><path d="M28 41 L36 41 L32 49 Z" fill="var(--red)"/></svg>
-<h2>Entrar no Sumirus</h2><p class="muted" style="margin:0">Acesso só da dupla. Digite seu e-mail e clique no link que chegar.</p>
-<form id="loginForm"><input type="email" name="email" required placeholder="seu e-mail" autocomplete="email"><button class="btn red" type="submit">Mandar link de acesso</button></form>
+<h2>Entrar no Sumirus</h2><p class="muted" style="margin:0">Acesso só da dupla. Clique no botão e abra o link que chega no e-mail da Susailum. Depois disso, este PC fica logado.</p>
+<form id="loginForm"><input type="email" name="email" required value="susailumn@gmail.com" autocomplete="email"><button class="btn red" type="submit">Mandar link de acesso</button></form>
 <p class="muted" id="loginMsg" style="margin:0"></p></section>
 <div class="panel" id="legacy"><b>Achei dados do Sumirus antigo neste navegador.</b> <span class="muted" id="legacyInfo"></span><div class="acts" style="justify-content:flex-start"><button class="btn red" id="legacyGo">Importar para o quadro</button><button class="btn ghost" id="legacyNo">Agora não</button></div></div>
 
@@ -326,7 +326,7 @@ function goLocal(why){mode="local";setSync("local","só neste navegador");
 /* ---- Supabase (GitHub Pages) ---- */
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function startSupabase(){
-  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js")}catch(_){goLocal("Não consegui carregar o banco agora. Mostrando a cópia deste navegador.");return}
+  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js")}catch(_){goLocal("Não consegui carregar o banco agora. Mostrando a cópia deste navegador.");return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
   const {data:{session}}=await sb.auth.getSession();
   sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"&&mode!=="sb")enterSb(s)});

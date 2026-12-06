@@ -13,7 +13,7 @@ alter table public.items enable row level security;
 drop policy if exists "so a dupla" on public.items;
 create policy "so a dupla" on public.items
   for all
-  using ((auth.jwt() ->> 'email') in ('EMAIL_DO_LUCCA', 'EMAIL_DO_MARCOS'))
-  with check ((auth.jwt() ->> 'email') in ('EMAIL_DO_LUCCA', 'EMAIL_DO_MARCOS'));
+  using ((auth.jwt() ->> 'email') in ('susailumn@gmail.com'))
+  with check ((auth.jwt() ->> 'email') in ('susailumn@gmail.com'));
 
 alter publication supabase_realtime add table public.items;
