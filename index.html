@@ -18,6 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+main a{color:var(--red)}
 button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -108,6 +109,19 @@ nav a:focus-visible{outline:3px solid #e0484e}
       </div>
     </div>
   </div>
+  <style>
+  .recado{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:clamp(18px,3vw,28px)}
+  .recado .hd{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+  .recado h2{font-size:clamp(22px,2.6vw,28px)}
+  .recado .date{font-size:13px;color:var(--mute)}
+  .recado p{margin:8px 0;max-width:75ch}
+  .recado ol{margin:10px 0 0;padding-left:22px}.recado li{margin:6px 0}
+  .recado .src{font-size:13px;color:var(--mute);margin-top:10px}
+  .recado .src a{margin-right:10px}
+  .old{margin-top:12px}.old summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+  .old div{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+  </style>
+  <section class="recado" id="recado"><div class="hd"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z" fill="currentColor"/><circle cx="23" cy="34" r="7" fill="var(--card)"/><circle cx="41" cy="34" r="7" fill="var(--card)"/><path d="M28 41 L36 41 L32 49 Z" fill="var(--red)"/></svg><div><div class="date" id="recDate">Recado da coruja</div><h2 id="recTitle">O primeiro recado chega em breve</h2></div></div><div id="recBody"><p class="muted">A cada dois dias a coruja deixa aqui o que fazer em seguida e uma coisa nova pra Susailum se estruturar.</p></div><div id="recOld"></div></section>
   <div class="two">
     <div class="panel"><h2>Próximos passos pra virar empresa</h2><ul class="list" id="nextSteps"></ul><p style="margin:10px 0 0"><a href="#empresa">Ver o roteiro inteiro</a></p></div>
     <div class="panel"><h2>Prazos das demandas</h2><ul class="list" id="dueList"></ul><p style="margin:10px 0 0"><a href="#quadro">Abrir o quadro</a></p></div>
@@ -237,7 +251,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px}
 const COLS={cards:[["entrada","Entrada"],["producao","Produção"],["revisao","Revisão do cliente"],["entregue","Entregue"]],
 leads:[["fila","Na fila"],["enviada","Enviada"],["respondeu","Respondeu"],["negociando","Negociando"],["fechado","Fechado"],["perdido","Perdido"]]};
 const PEOPLE=["Lucca","Marcos","Stephanny","Os dois"];
-const S={cards:[],leads:[],roadmap:[],caixa:[]};
+const S={cards:[],leads:[],roadmap:[],caixa:[],recados:[]};
 let db=null,canWrite=true,mode="wait";
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -256,7 +270,18 @@ function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"pai
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});}
 addEventListener("hashchange",route);
 
-function render(){renderPainel();renderCols("cards","#board");renderCols("leads","#pipe");renderEmpresa();renderCaixa()}
+function render(){renderPainel();renderRecado();renderCols("cards","#board");renderCols("leads","#pipe");renderEmpresa();renderCaixa()}
+
+function renderRecado(){
+  const rs=S.recados.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));if(!rs.length)return;
+  const r=rs[0],link=u=>/^https:\/\//.test(String(u||""))?u:"";
+  $("#recDate").textContent="Recado da coruja · "+fmtD(String(r.date||""))+(r.date?"/"+String(r.date).slice(0,4):"");
+  $("#recTitle").textContent=r.title||"Recado";
+  $("#recBody").innerHTML=String(r.body||"").split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")+
+    (Array.isArray(r.todo)&&r.todo.length?`<ol>${r.todo.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:"")+
+    (Array.isArray(r.fontes)&&r.fontes.length?`<div class="src">Fontes: ${r.fontes.filter(f=>link(f.url)).map(f=>`<a href="${esc(f.url)}">${esc(f.t||"link")}</a>`).join("")}</div>`:"");
+  $("#recOld").innerHTML=rs.length>1?`<details class="old"><summary>Recados anteriores (${rs.length-1})</summary>${rs.slice(1,12).map(o=>`<div><b>${esc(fmtD(String(o.date||"")))}</b> · ${esc(o.title||"")}</div>`).join("")}</details>`:"";
+}
 
 function renderPainel(){
   const rm=S.roadmap,done=rm.filter(r=>r.done).length,pct=rm.length?Math.round(done/rm.length*100):0;
@@ -401,6 +426,10 @@ $("#cxForm").date.value=today();
 $("#cxForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
   await save("caixa",{id:uid(),date:f.date.value,kind:f.kind.value,desc:f.desc.value.trim(),value:+f.value.value||0,who:f.who.value});f.desc.value="";f.value.value=""});
 
+
+/* ---- ponte para as rotinas do Claude (usa a sessão logada deste navegador) ---- */
+window.__sumirus={ready:()=>mode==="sb"||mode==="db",mode:()=>mode,state:()=>JSON.parse(JSON.stringify(S)),
+  save:(k,o)=>S[k]?save(k,{...o}):Promise.reject(new Error("coleção desconhecida")),remove:(k,id)=>S[k]?remove(k,String(id)):Promise.reject(new Error("coleção desconhecida"))};
 /* ---------- boot ---------- */
 route();render();
 (async()=>{
