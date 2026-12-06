@@ -124,7 +124,7 @@ nav a:focus-visible{outline:3px solid #e0484e}
   <section class="recado" id="recado"><div class="hd"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z" fill="currentColor"/><circle cx="23" cy="34" r="7" fill="var(--card)"/><circle cx="41" cy="34" r="7" fill="var(--card)"/><path d="M28 41 L36 41 L32 49 Z" fill="var(--red)"/></svg><div><div class="date" id="recDate">Recado da coruja</div><h2 id="recTitle">O primeiro recado chega em breve</h2></div></div><div id="recBody"><p class="muted">A cada dois dias a coruja deixa aqui o que fazer em seguida e uma coisa nova pra Susailum se estruturar.</p></div><div id="recOld"></div></section>
   <div class="two">
     <div class="panel"><h2>Próximos passos pra virar empresa</h2><ul class="list" id="nextSteps"></ul><p style="margin:10px 0 0"><a href="#empresa">Ver o roteiro inteiro</a></p></div>
-    <div class="panel"><h2>Prazos das demandas</h2><ul class="list" id="dueList"></ul><p style="margin:10px 0 0"><a href="#quadro">Abrir o quadro</a></p></div>
+    <div class="panel"><h2>Prazos e 2º contatos</h2><ul class="list" id="dueList"></ul><p style="margin:10px 0 0"><a href="#quadro">Abrir o quadro</a></p></div>
   </div>
 </section>
 
@@ -233,7 +233,7 @@ td .x{border:0;background:none;color:var(--mute);cursor:pointer;min-height:32px}
 </main>
 
 <style>
-dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(12,13,13,.6)}
 .dlg{padding:22px}
 .dlg h2{font-size:22px;margin-bottom:14px}
@@ -292,8 +292,9 @@ function renderPainel(){
   $("#kCaixa").textContent=brl(S.caixa.reduce((a,c)=>a+(c.kind==="in"?1:-1)*(+c.value||0),0));
   const next=sortRm(rm).filter(r=>!r.done).slice(0,5);
   $("#nextSteps").innerHTML=next.length?next.map(r=>`<li><span class="tag">${esc(r.phaseN)}</span><div><b>${esc(r.text)}</b><div class="muted">${esc(r.phase)}</div></div>${tagP(r.owner)}</li>`).join(""):`<li class="empty">${rm.length?"Roteiro completo. Agora é crescer.":"O roteiro ainda não carregou."}</li>`;
-  const due=S.cards.filter(c=>c.col!=="entregue"&&c.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6);
-  $("#dueList").innerHTML=due.length?due.map(c=>`<li><span class="tag ${c.due<today()?"M":""}">${esc(fmtD(c.due))}</span><div><b>${esc(c.title)}</b><div class="muted">${esc(c.client||"")}</div></div>${tagP(c.owner)}</li>`).join(""):`<li class="empty">Nenhuma demanda com prazo. Quando uma proposta fechar, crie a demanda no quadro.</li>`;
+  const due=[...S.cards.filter(c=>c.col!=="entregue"&&c.due).map(c=>({d:c.due,t:c.title,s:c.client||"",o:c.owner})),
+    ...S.leads.filter(l=>l.next&&["enviada","respondeu"].includes(l.stage)).map(l=>({d:l.next,t:"WhatsApp: "+l.title,s:"2º contato depois do e-mail",o:l.owner}))].sort((a,b)=>String(a.d).localeCompare(String(b.d))).slice(0,8);
+  $("#dueList").innerHTML=due.length?due.map(c=>`<li><span class="tag ${c.d<=today()?"M":""}">${esc(fmtD(c.d))}</span><div><b>${esc(c.t)}</b><div class="muted">${esc(c.s)}</div></div>${tagP(c.o)}</li>`).join(""):`<li class="empty">Nenhuma demanda com prazo. Quando uma proposta fechar, crie a demanda no quadro.</li>`;
 }
 
 function renderCols(kind,sel){
@@ -302,7 +303,7 @@ function renderCols(kind,sel){
     const its=items.filter(i=>(i[key]||COLS[kind][0][0])===id).sort((a,b)=>(a.due||a.date||"~").localeCompare(b.due||b.date||"~"));
     const sum=its.reduce((a,i)=>a+(+i.value||0),0);
     return `<div class="col"><h3><span>${esc(label)} <small>${its.length}</small></span><small>${sum?esc(brl(sum)):""}</small></h3>
-    ${its.map(i=>`<button class="card" data-edit="${kind}" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><div class="meta">${kind==="leads"?`<span class="tag">${esc(i.platform||"Direto")}</span>`:(i.client?`<span>${esc(i.client)}</span>`:"")}${tagP(i.owner)}${i.due?`<span class="${i.due<today()&&i.col!=="entregue"?"late":""}">${esc(fmtD(i.due))}</span>`:""}<span class="val">${i.value?esc(brl(i.value)):""}</span></div></button>`).join("")}
+    ${its.map(i=>`<button class="card" data-edit="${kind}" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><div class="meta">${kind==="leads"?`<span class="tag">${esc(i.platform||"Direto")}</span>${i.next&&["enviada","respondeu"].includes(i.stage)?`<span class="${i.next<=today()?"late":""}">zap ${esc(fmtD(i.next))}</span>`:""}`:(i.client?`<span>${esc(i.client)}</span>`:"")}${tagP(i.owner)}${i.due?`<span class="${i.due<today()&&i.col!=="entregue"?"late":""}">${esc(fmtD(i.due))}</span>`:""}<span class="val">${i.value?esc(brl(i.value)):""}</span></div></button>`).join("")}
     <button class="add" data-new="${kind}" data-col="${id}">+ adicionar</button></div>`}).join("");
 }
 
@@ -390,7 +391,7 @@ $("#legacyGo").addEventListener("click",async()=>{if(!legacy)return;$("#legacy")
 
 /* ---------- editor ---------- */
 const FIELDS={cards:[["title","Demanda","text",1],["client","Cliente"],["owner","Responsável","person"],["col","Coluna","col"],["due","Prazo","date"],["value","Valor (R$)","number"],["note","Detalhes","area"]],
-leads:[["title","Pedido / cliente","text",1],["platform","Origem","plat"],["stage","Etapa","stage"],["value","Valor ofertado (R$)","number"],["owner","Quem acompanha","person"],["date","Data","date"],["link","Link (https)"],["note","Observações","area"]]};
+leads:[["title","Pedido / cliente","text",1],["platform","Origem","plat"],["stage","Etapa","stage"],["value","Valor ofertado (R$)","number"],["owner","Quem acompanha","person"],["date","Data","date"],["wpp","WhatsApp (só números, com DDI 55)"],["email","E-mail de contato"],["next","2º contato em","date"],["link","Link (https)"],["note","Observações","area"]]};
 let editing=null;
 function openEditor(kind,id,col){
   const it=id?S[kind].find(x=>x.id===id):{id:uid(),[kind==="cards"?"col":"stage"]:col||COLS[kind][0][0],date:today()};if(!it)return;
@@ -401,9 +402,12 @@ function openEditor(kind,id,col){
     if(t==="area")return `<label>${l}<textarea name="${k}">${esc(v)}</textarea></label>`;
     if(t==="person")return `<label>${l}<select name="${k}"><option value="">—</option>${PEOPLE.map(p=>`<option${v===p?" selected":""}>${p}</option>`).join("")}</select></label>`;
     if(t==="col"||t==="stage")return `<label>${l}<select name="${k}">${COLS[kind].map(([c,n])=>`<option value="${c}"${v===c?" selected":""}>${n}</option>`).join("")}</select></label>`;
-    if(t==="plat")return `<label>${l}<select name="${k}">${["99Freelas","Workana","Instagram","Threads","WhatsApp","Indicação","Direto"].map(p=>`<option${v===p?" selected":""}>${p}</option>`).join("")}</select></label>`;
+    if(t==="plat")return `<label>${l}<select name="${k}">${["99Freelas","Workana","E-mail","Instagram","Threads","WhatsApp","Google Maps","Indicação","Direto"].map(p=>`<option${v===p?" selected":""}>${p}</option>`).join("")}</select></label>`;
     return `<label>${l}<input name="${k}" type="${t==="number"?"number":t==="date"?"date":"text"}"${t==="number"?' step="0.01" inputmode="decimal"':""} value="${esc(v)}"${req?" required":""}></label>`}).join("");
-  if(kind==="leads"&&id)$("#dlgFields").insertAdjacentHTML("beforeend",`<button type="button" class="btn ghost" id="toCard">Fechou! Criar demanda no quadro</button>`);
+  if(kind==="leads"&&id){const w=String(it.wpp||"").replace(/\D/g,"");
+    if(w.length>=12){const msg=`Olá, tudo bem? Aqui é o ${it.owner&&it.owner!=="Os dois"?it.owner:"Lucca"}, da Susailum. Esse número é da ${it.title}?`;
+      $("#dlgFields").insertAdjacentHTML("beforeend",`<a class="btn red" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}">Abrir WhatsApp (2º contato)</a>`)}
+    $("#dlgFields").insertAdjacentHTML("beforeend",`<button type="button" class="btn ghost" id="toCard">Fechou! Criar demanda no quadro</button>`)}
   $("#dlg").showModal();
 }
 $("#dlgForm").addEventListener("submit",async e=>{e.preventDefault();if(!editing)return;
