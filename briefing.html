@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Briefing · Susailum</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d0d'/%3E%3Cpath d='M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z' fill='%23f4f2ee'/%3E%3Ccircle cx='23' cy='34' r='7' fill='%230c0d0d'/%3E%3Ccircle cx='41' cy='34' r='7' fill='%230c0d0d'/%3E%3Cpath d='M28 41 L36 41 L32 49 Z' fill='%23e0484e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--ink:#0c0d0d;--mute:#6b665f;--line:#ddd6c9;--card:#fff;--red:#7a0a0e;--red2:#e0484e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(900px 500px at 100% -10%,rgba(224,72,78,.10),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.1}
+.top{background:#0c0d0d;color:#f4f2ee}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}
+.top b{font:900 22px/1 Archivo,sans-serif;letter-spacing:-.03em}
+.top small{display:block;font-size:12px;color:#a39f98;margin-top:3px}
+.hero{padding:44px 0 18px}
+.hero h1{font-size:clamp(30px,5vw,44px);font-weight:900}
+.hero p{color:var(--mute);margin:12px 0 0;max-width:60ch}
+form{display:grid;gap:18px;padding:10px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:16px;box-shadow:0 1px 2px rgba(12,13,13,.05),0 10px 30px rgba(12,13,13,.05);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.card h2 span{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-content:center;font-size:13px}
+label{display:grid;gap:6px;font-size:13px;font-weight:900;color:var(--mute);letter-spacing:.02em}
+label em{font-style:normal;font-weight:400;color:var(--mute);font-size:12.5px}
+input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;font-size:15px;font-weight:400;transition:border-color .2s,box-shadow .2s}
+textarea{padding:12px 14px;min-height:96px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(224,72,78,.16)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;transition:all .2s;background:#fff}
+.opts input{min-height:0;width:16px;height:16px;accent-color:var(--red2);margin:0}
+.opts label:has(input:checked){border-color:var(--red2);background:rgba(224,72,78,.08)}
+.send{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;min-height:52px;padding:0 26px;border-radius:14px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(122,10,14,.7)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--red);font-weight:700}
+.ok{display:none;text-align:center;padding:60px 20px 80px}
+.ok.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+.ok svg{width:84px;height:84px}
+.ok h1{font-size:34px;margin:14px 0 8px}
+.ok p{color:var(--mute);max-width:50ch;margin:0 auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z" fill="#f4f2ee"/><circle cx="23" cy="34" r="7" fill="#0c0d0d"/><circle cx="41" cy="34" r="7" fill="#0c0d0d"/><circle cx="24.5" cy="32.5" r="2" fill="#f4f2ee"/><circle cx="42.5" cy="32.5" r="2" fill="#f4f2ee"/><path d="M28 41 L36 41 L32 49 Z" fill="#e0484e"/></svg>
+  <div><b>susailum</b><small>design &amp; vibecode</small></div>
+</div></header>
+
+<main class="wrap">
+  <section id="formWrap">
+    <div class="hero">
+      <h1>Briefing do projeto</h1>
+      <p id="intro">Conte-nos o que você precisa. Quanto mais detalhes, mais certeira será a nossa proposta. Leva cerca de cinco minutos, e as respostas chegam diretamente à equipe da Susailum.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="card">
+        <h2><span>1</span>Quem é você</h2>
+        <div class="row"><label>Seu nome*<input name="nome" required autocomplete="name"></label><label>Empresa ou marca*<input name="empresa" id="empresa" required autocomplete="organization"></label></div>
+        <div class="row"><label>WhatsApp<input name="whats" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label><label>E-mail<input name="email" type="email" autocomplete="email"></label></div>
+        <label>Instagram ou site<input name="redes" placeholder="@suamarca ou https://"></label>
+      </div>
+      <div class="card">
+        <h2><span>2</span>O que você precisa</h2>
+        <div class="opts" role="group" aria-label="Serviços">
+          <label><input type="checkbox" name="servicos" value="Identidade visual">Identidade visual</label>
+          <label><input type="checkbox" name="servicos" value="Posts e redes sociais">Posts e redes sociais</label>
+          <label><input type="checkbox" name="servicos" value="Vídeo e motion">Vídeo e motion</label>
+          <label><input type="checkbox" name="servicos" value="Site ou landing page">Site ou landing page</label>
+          <label><input type="checkbox" name="servicos" value="Mídia kit">Mídia kit</label>
+          <label><input type="checkbox" name="servicos" value="Outro">Outro</label>
+        </div>
+        <label>Qual é o objetivo do projeto?*<em>O que você quer alcançar: vender mais, lançar algo, mudar a imagem…</em><textarea name="objetivo" required></textarea></label>
+        <label>Quem é o seu público?<em>Idade, região, interesses, como compram de você.</em><textarea name="publico"></textarea></label>
+      </div>
+      <div class="card">
+        <h2><span>3</span>Gosto e limites</h2>
+        <label>Referências que você admira<em>Links de perfis, marcas ou trabalhos. Pode colar vários.</em><textarea name="referencias"></textarea></label>
+        <label>O que você não quer de jeito nenhum<em>Cores, estilos, concorrentes a evitar.</em><textarea name="evitar"></textarea></label>
+      </div>
+      <div class="card">
+        <h2><span>4</span>Prazo e investimento</h2>
+        <div class="row"><label>Prazo desejado<input name="prazo" type="date"></label>
+          <label>Investimento previsto<select name="verba"><option value="">Prefiro conversar</option><option>Até R$ 500</option><option>R$ 500 a R$ 1.500</option><option>R$ 1.500 a R$ 3.000</option><option>R$ 3.000 a R$ 6.000</option><option>Acima de R$ 6.000</option><option>Mensal recorrente</option></select></label></div>
+        <label>Quem aprova o trabalho?<em>Nome de quem dá a palavra final.</em><input name="aprova"></label>
+        <label>Mais alguma coisa?<textarea name="obs"></textarea></label>
+        <label class="hp" aria-hidden="true">Não preencha<input name="site_url" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="send"><button type="submit" id="go">Enviar briefing</button><span class="note" id="msg">Seus dados são usados apenas para elaborar a proposta.</span></div>
+    </form>
+  </section>
+  <section class="ok" id="ok" aria-live="polite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14 L20 22 Q32 16 44 22 L52 14 L52 40 Q52 58 32 58 Q12 58 12 40 Z" fill="#0c0d0d"/><circle cx="23" cy="34" r="7" fill="#f4f2ee"/><circle cx="41" cy="34" r="7" fill="#f4f2ee"/><circle cx="24.5" cy="35" r="2.6" fill="#0c0d0d"/><circle cx="42.5" cy="35" r="2.6" fill="#0c0d0d"/><path d="M28 41 L36 41 L32 49 Z" fill="#e0484e"/></svg>
+    <h1>Recebemos o seu briefing.</h1>
+    <p>Obrigado! A equipe da Susailum vai analisar as informações e retornará em breve pelo contato informado.</p>
+  </section>
+</main>
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
+<script>
+(()=>{"use strict";
+const qs=new URLSearchParams(location.search),c=(qs.get("c")||"").slice(0,80);
+if(c){document.getElementById("empresa").value=c;document.getElementById("intro").textContent=`Olá, equipe ${c}! Conte-nos o que você precisa. Quanto mais detalhes, mais certeira será a nossa proposta. Leva cerca de cinco minutos.`}
+const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
+f.addEventListener("submit",async e=>{e.preventDefault();
+  if(f.site_url.value)return; // robô
+  const fd=new FormData(f),d={};for(const[k,v]of fd.entries()){if(k==="site_url")continue;const s=String(v).trim().slice(0,2000);if(!s)continue;if(k==="servicos")(d.servicos=d.servicos||[]).push(s);else d[k]=s}
+  if(!d.nome||!d.empresa||!d.objetivo){msg.textContent="Preencha nome, empresa e objetivo, por favor.";msg.className="note err";return}
+  if(c)d.convite=c;d.enviadoEm=new Date().toISOString();
+  go.disabled=true;go.textContent="Enviando…";msg.className="note";msg.textContent="";
+  try{const cfg=window.SUMIRUS_CONFIG||{};if(!window.supabase||!cfg.supabaseUrl)throw new Error("offline");
+    const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:false}});
+    const{error}=await sb.from("briefings").insert({data:d});if(error)throw error;
+    document.getElementById("formWrap").style.display="none";document.getElementById("ok").classList.add("on");scrollTo({top:0,behavior:"smooth"})}
+  catch(err){go.disabled=false;go.textContent="Enviar briefing";msg.className="note err";msg.textContent="Não foi possível enviar agora. Verifique a conexão e tente novamente."}});
+})();
+</script>
+</body>
+</html>
