@@ -283,13 +283,31 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /* ---------- drawer ---------- */
 .ov{position:fixed;inset:0;background:rgba(12,13,13,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:900;backdrop-filter:blur(2px)}
 .ov.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(600px,100vw);background:var(--card);z-index:950;transform:translateX(104%);transition:transform .32s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;box-shadow:var(--shadow2)}
-.drawer.on{transform:none}
-.dh{flex:none;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.drawer{position:fixed;left:50%;top:50%;width:min(1120px,calc(100vw - 48px));height:min(880px,calc(100dvh - 48px));background:var(--card);z-index:950;border-radius:22px;border:1px solid var(--line);overflow:hidden;transform:translate(-50%,-47%) scale(.97);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.85,.25,1),opacity .2s,visibility 0s linear .3s;display:flex;flex-direction:column;box-shadow:0 30px 90px rgba(0,0,0,.38)}
+.drawer.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.2,.85,.25,1),opacity .2s,visibility 0s}
+.drawer.narrow{width:min(780px,calc(100vw - 48px))}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start}
+.mcol{display:grid;gap:16px;align-content:start;min-width:0}
+.mcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px;display:grid;gap:12px;min-width:0}
+.mcard>.sect,.mcard>details.sect{gap:10px}
+.mhd{font:900 12.5px/1 Lato,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:flex;align-items:center;gap:9px;margin:0}
+.mhd i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--red2);color:#fff;display:grid;place-items:center;font-size:11.5px;letter-spacing:0}
+.mhd .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:700}
+.mside .fr{grid-template-columns:1fr 1fr}
+.mtop{display:grid;gap:6px;margin-bottom:18px}
+.mtop .hint{font-size:13px;color:var(--mute)}
+.mtop .hint.err{color:var(--red2);font-weight:800}
+.ttl.bad{border-bottom-color:var(--red2);animation:mshake .36s}
+@keyframes mshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.df .btn.big{min-height:42px;padding:0 20px;font-size:14.5px;border-radius:12px}
+.df .dstat{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:5px}
+@media(max-width:920px){.mgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.drawer,.drawer.narrow{left:0;top:0;width:100vw;height:100dvh;border-radius:0;border:0;transform:translateY(30px)}.drawer.on{transform:none}.db{padding:16px 14px 26px!important}.mside .fr{grid-template-columns:1fr}}
+.dh{flex:none;display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line)}
 .dh .kind{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .saved{margin-left:auto;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:5px;transition:color .2s}
 .saved.ok{color:var(--ok)}.saved.err{color:var(--red)}
-.db{min-height:0;overflow-y:auto;padding:18px 20px 30px;flex:1;display:grid;gap:16px;align-content:start}
+.db{min-height:0;overflow-y:auto;padding:22px 26px 30px;flex:1;display:grid;gap:16px;align-content:start}
 .ttl{font:900 24px/1.2 Archivo,sans-serif;border:0;background:transparent;width:100%;padding:4px 0;outline:none;border-bottom:2px solid transparent;transition:border-color .2s}
 .ttl:focus{border-bottom-color:var(--red2)}
 .sect{display:grid;gap:10px}
@@ -307,7 +325,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .lk a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist{list-style:none;margin:0;padding:0;font-size:13px;color:var(--mute);display:grid;gap:5px;max-height:220px;overflow:auto}
 .hist b{color:var(--ink2)}
-.df{flex:none;display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.df{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 22px;border-top:1px solid var(--line);background:var(--card)}
 .df .sp{flex:1}
 .rel{display:grid;gap:6px}
 .rel button{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font-size:14px}
@@ -1213,7 +1231,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(
 
 <datalist id="dlClients"></datalist>
 <div class="ov" id="ov"></div>
-<aside class="drawer" id="drawer" aria-label="Editor" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Editor" aria-hidden="true">
   <div class="dh"><span class="kind" id="dKind">Demanda</span><span class="saved" id="dSaved"></span><button class="xb" id="dClose" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
   <div class="db" id="dBody"></div>
   <div class="df" id="dFoot"></div>
@@ -1227,7 +1245,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(
 <script>
 (()=>{
 "use strict";
-const VERSION="3.3";
+const VERSION="3.4";
 const CFG=window.SUMIRUS_CONFIG||{};
 const SEED={"roadmap": [{"id": "r101", "phaseN": 1, "phase": "Acordo entre sócios", "phaseSub": "Antes do CNPJ, sem custo", "order": 1, "text": "Definir quem faz o quê e como as decisões são tomadas", "why": "Ex.: Lucca no atendimento, estratégia, vídeo e vibecode; Marcos no design. Decisão de preço e cliente novo, os dois.", "done": false, "owner": ""}, {"id": "r102", "phaseN": 1, "phase": "Acordo entre sócios", "phaseSub": "Antes do CNPJ, sem custo", "order": 2, "text": "Combinar a divisão do lucro e quanto fica no caixa da Susailum", "why": "Sugestão: separar uns 20% de cada trabalho para o caixa antes de dividir.", "done": false, "owner": ""}, {"id": "r103", "phaseN": 1, "phase": "Acordo entre sócios", "phaseSub": "Antes do CNPJ, sem custo", "order": 3, "text": "Escrever e assinar um acordo de sócios simples", "why": "Saída de sócio, direitos sobre a marca e o portfólio, cliente em andamento. Um advogado de confiança revisa rápido.", "done": false, "owner": ""}, {"id": "r104", "phaseN": 1, "phase": "Acordo entre sócios", "phaseSub": "Antes do CNPJ, sem custo", "order": 4, "text": "Conferir no contrato CLT do Lucca exclusividade, não concorrência e uso de trabalhos da ConJur como case", "why": "Evita problema com o emprego principal e com o portfólio público.", "done": false, "owner": ""}, {"id": "r105", "phaseN": 1, "phase": "Acordo entre sócios", "phaseSub": "Antes do CNPJ, sem custo", "order": 5, "text": "Abrir uma conta digital só da Susailum e receber tudo nela", "why": "Mesmo no CPF: separar o dinheiro do estúdio do pessoal desde já.", "done": false, "owner": ""}, {"id": "r201", "phaseN": 2, "phase": "Dinheiro organizado", "phaseSub": "Antes do CNPJ", "order": 1, "text": "Lançar todo recebimento e gasto da Susailum no Caixa deste painel", "why": "É o histórico que o contador vai pedir.", "done": false, "owner": ""}, {"id": "r202", "phaseN": 2, "phase": "Dinheiro organizado", "phaseSub": "Antes do CNPJ", "order": 2, "text": "Fixar preço mínimo por hora e revisar o Guia de Preços com o preço real", "why": "Hoje a média real é R$ 35 por arte e R$ 65 por animada.", "done": false, "owner": ""}, {"id": "r203", "phaseN": 2, "phase": "Dinheiro organizado", "phaseSub": "Antes do CNPJ", "order": 3, "text": "Política de pagamento: 50% de sinal antes de começar e 50% na entrega", "why": "Vale para cliente direto; nas plataformas o pagamento já fica retido.", "done": false, "owner": ""}, {"id": "r204", "phaseN": 2, "phase": "Dinheiro organizado", "phaseSub": "Antes do CNPJ", "order": 4, "text": "Montar reserva de 3 meses dos custos fixos", "why": "Adobe, IA, domínio, planos de plataforma.", "done": false, "owner": ""}, {"id": "r301", "phaseN": 3, "phase": "Contrato e proposta padrão", "phaseSub": "Pra cobrar e se proteger", "order": 1, "text": "Modelo de contrato de prestação de serviço", "why": "Escopo, prazo, número de revisões, sinal, multa por atraso e cessão de direitos. Já existe uma pasta de contratos no PC.", "done": false, "owner": ""}, {"id": "r302", "phaseN": 3, "phase": "Contrato e proposta padrão", "phaseSub": "Pra cobrar e se proteger", "order": 2, "text": "Modelo de proposta/orçamento com a cara da Susailum", "why": "Um arquivo pronto que só troca cliente, escopo e valor.", "done": false, "owner": ""}, {"id": "r303", "phaseN": 3, "phase": "Contrato e proposta padrão", "phaseSub": "Pra cobrar e se proteger", "order": 3, "text": "Formulário de briefing para cliente novo", "why": "Objetivo, público, referências, prazo, verba e quem aprova.", "done": false, "owner": ""}, {"id": "r304", "phaseN": 3, "phase": "Contrato e proposta padrão", "phaseSub": "Pra cobrar e se proteger", "order": 4, "text": "Cláusula de uso no portfólio em todo contrato", "why": "Garante poder mostrar o trabalho.", "done": false, "owner": ""}, {"id": "r401", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 1, "text": "Definir o gatilho para abrir o CNPJ", "why": "Sugestão: quando o faturamento passar de uns R$ 3 mil/mês por 3 meses ou quando um cliente exigir nota. Antes disso a mensalidade do contador pesa.", "done": false, "owner": ""}, {"id": "r402", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 2, "text": "Cotar 3 contabilidades online (abertura + mensalidade) e escolher", "why": "Pergunte se cuidam de Fator R e nota fiscal em SP.", "done": false, "owner": ""}, {"id": "r403", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 3, "text": "Escolher os CNAEs com o contador e confirmar Anexo III ou V", "why": "Design gráfico, edição de vídeo e criação de sites.", "done": false, "owner": ""}, {"id": "r404", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 4, "text": "Planejar o pró-labore para bater o Fator R", "why": "Folha (com pró-labore) ≥ 28% do faturamento leva o imposto de 15,5% para 6%.", "done": false, "owner": ""}, {"id": "r405", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 5, "text": "Abrir a LTDA no Simples Nacional", "why": "Dois sócios não cabem no MEI; contrato social, endereço fiscal e inscrição municipal em SP.", "done": false, "owner": ""}, {"id": "r406", "phaseN": 4, "phase": "Abrir o CNPJ", "phaseSub": "LTDA no Simples Nacional", "order": 6, "text": "Abrir conta PJ e configurar a emissão de nota fiscal de serviço", "why": "", "done": false, "owner": ""}, {"id": "r501", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 1, "text": "Instagram: 9 a 12 posts de cases, bio nova, conta profissional e destaques", "why": "Hoje o @susailum tem 0 posts: qualquer cliente que olha desiste.", "done": false, "owner": ""}, {"id": "r502", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 2, "text": "Registrar o domínio susailum.com.br e criar e-mail profissional", "why": "", "done": false, "owner": ""}, {"id": "r503", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 3, "text": "Atualizar o site com a logo nova e o portfólio, no domínio próprio", "why": "", "done": false, "owner": ""}, {"id": "r504", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 4, "text": "Criar o Perfil da Empresa no Google", "why": "Grátis e aparece em busca local.", "done": false, "owner": ""}, {"id": "r505", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 5, "text": "Publicar os cases no Behance e criar a página da Susailum no LinkedIn", "why": "", "done": false, "owner": ""}, {"id": "r506", "phaseN": 5, "phase": "Marca e vitrine", "phaseSub": "Onde o cliente checa vocês", "order": 6, "text": "Registrar a marca Susailum no INPI (depois do CNPJ)", "why": "", "done": false, "owner": ""}, {"id": "r601", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 1, "text": "Radar de Freelas rodando 2x por dia", "why": "Varre 99Freelas e Workana, manda propostas e avisa.", "done": true, "owner": "Lucca"}, {"id": "r602", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 2, "text": "Perfil do 99Freelas 100% completo", "why": "", "done": true, "owner": "Lucca"}, {"id": "r603", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 3, "text": "Perfil do Workana completo (sobre, histórico e 4 cases)", "why": "", "done": true, "owner": "Lucca"}, {"id": "r604", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 4, "text": "Conseguir a aprovação do perfil no Workana", "why": "Suporte (grátis) ou moderação rápida (R$ 59,90 com reembolso).", "done": false, "owner": ""}, {"id": "r605", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 5, "text": "Reunião semanal de 30 min para revisar quadro, propostas e caixa", "why": "Segunda de manhã, com este painel aberto.", "done": false, "owner": ""}, {"id": "r606", "phaseN": 6, "phase": "Operação e vendas", "phaseSub": "Rotina que roda sozinha", "order": 6, "text": "Pasta padrão por cliente: briefing, contrato, entregas e notas", "why": "", "done": false, "owner": ""}, {"id": "r701", "phaseN": 7, "phase": "Crescer", "phaseSub": "Do freela à carteira fixa", "order": 1, "text": "Fechar o primeiro cliente recorrente (fee mensal)", "why": "", "done": false, "owner": ""}, {"id": "r702", "phaseN": 7, "phase": "Crescer", "phaseSub": "Do freela à carteira fixa", "order": 2, "text": "Juntar 3 depoimentos de clientes", "why": "Pedir logo após cada entrega aprovada.", "done": false, "owner": ""}, {"id": "r703", "phaseN": 7, "phase": "Crescer", "phaseSub": "Do freela à carteira fixa", "order": 3, "text": "Chegar a 12 cases no portfólio", "why": "", "done": false, "owner": ""}, {"id": "r704", "phaseN": 7, "phase": "Crescer", "phaseSub": "Do freela à carteira fixa", "order": 4, "text": "Definir juntos a meta de faturamento mensal", "why": "", "done": false, "owner": ""}], "leads": [{"id": "l803076", "title": "Staia — vídeos animados no Claude (teste)", "platform": "99Freelas", "stage": "enviada", "value": 220, "link": "https://www.99freelas.com.br/project/create-animated-short-form-videos-for-instagram-using-claude-803076", "note": "Inglês; depois pacote de 12 vídeos/mês", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l802999", "title": "Corretor de imóveis — conteúdo com IA (teste)", "platform": "99Freelas", "stage": "enviada", "value": 150, "link": "https://www.99freelas.com.br/project/producao-de-conteudo-com-ia-para-instagram-de-corretor-de-imoveis-802999", "note": "Mensal proposto R$ 690", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l802908", "title": "Visual animado em loop para palco de DJ", "platform": "99Freelas", "stage": "enviada", "value": 420, "link": "https://www.99freelas.com.br/project/criacao-de-visual-animado-para-palco-de-dj-802908", "note": "Loop 60 s 4K, 7 dias", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l803053", "title": "Agência gringa — edição YouTube/podcast (teste)", "platform": "99Freelas", "stage": "enviada", "value": 280, "link": "https://www.99freelas.com.br/project/video-editing-for-youtube-podcasts-amp-shorts-803053", "note": "Recorrente: 4–8 vídeos + 8–12 cortes/mês", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l803170", "title": "Join — 3 anúncios curtos 9:16 e 16:9", "platform": "99Freelas", "stage": "enviada", "value": 240, "link": "https://www.99freelas.com.br/project/edicao-de-videos-para-anuncios-comerciais-curtos-803170", "note": "Demanda recorrente", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l802673", "title": "Editor IG/YouTube com efeitos e IA (teste)", "platform": "99Freelas", "stage": "enviada", "value": 200, "link": "https://www.99freelas.com.br/project/edicao-de-videos-para-instagram-e-youtube-com-criatividade-efeitos-e-ia-802673", "note": "", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l802664", "title": "Personagem capivara Capi + cenários", "platform": "99Freelas", "stage": "enviada", "value": 1200, "link": "https://www.99freelas.com.br/project/criacao-de-personagem-infantil-capivara-para-canal-de-musicas-no-youtube-802664", "note": "18 dias", "owner": "Lucca", "date": "2026-12-06"}, {"id": "l803292", "title": "Mídia kit PDF de 4 páginas", "platform": "99Freelas", "stage": "fila", "value": 220, "link": "https://www.99freelas.com.br/project/diagramacao-de-midia-kit-portfolio-em-pdf-4-paginas-para-apresentador-803292", "note": "Abre para conta grátis em 06/12", "owner": "Lucca", "date": "2026-12-06"}, {"id": "lwk-rebrand", "title": "Rebranding de provedor de internet", "platform": "Workana", "stage": "fila", "value": 0, "link": "https://www.workana.com/jobs?category=design-multimedia&language=pt", "note": "~USD 900; aguarda perfil aprovado", "owner": "Lucca", "date": "2026-12-06"}, {"id": "lwk-naif", "title": "Animação 2.5D de pinturas naïf", "platform": "Workana", "stage": "fila", "value": 0, "link": "https://www.workana.com/jobs?category=design-multimedia&language=pt", "note": "USD 250; aguarda perfil aprovado", "owner": "Lucca", "date": "2026-12-06"}]};
 
@@ -1331,7 +1349,11 @@ async function save(kind,obj){
   if(!S[kind])throw new Error("coleção desconhecida");
   obj={...obj,upd:new Date().toISOString()};upsertLocal(kind,obj);
   if(mode==="sb"){try{const {error}=await sb.from("items").upsert({id:kind+":"+obj.id,kind,data:obj,updated_at:obj.upd});if(error)throw error;if(pending[kind+":"+obj.id]){delete pending[kind+":"+obj.id];LS.set(PKEY,pending)}}
-    catch(e){queuePending(kind,obj);if(e&&/permission|denied|row-level/i.test(e.message||""))banner("Esse login não tem permissão de gravar.");return obj}}
+    catch(e){
+      // token vencido (aba dormindo, rotina em outra aba): renova e tenta de novo uma vez
+      if(e&&/jwt|token|expired|401/i.test((e.message||"")+(e.code||""))){try{await sb.auth.refreshSession();const r=await sb.from("items").upsert({id:kind+":"+obj.id,kind,data:obj,updated_at:obj.upd});if(!r.error){if(pending[kind+":"+obj.id]){delete pending[kind+":"+obj.id];LS.set(PKEY,pending)}return obj}}catch(_){}
+        queuePending(kind,obj);banner("Sua sessão no Sumirus expirou. Saia e entre de novo com o e-mail da Susailum: o que você mexeu fica guardado aqui e sobe depois.");return obj}
+      queuePending(kind,obj);if(e&&/permission|denied|row-level/i.test(e.message||""))banner("Esse login não tem permissão de gravar.");return obj}}
   return obj}
 async function remove(kind,id){
   S[kind]=S[kind].filter(x=>x.id!==id);cacheSave();scheduleRender();
@@ -1345,7 +1367,9 @@ async function startSupabase(){
   try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js")}catch(_){goLocal("Não consegui carregar o banco agora. Mostrando a cópia deste navegador.");return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
   const {data:{session}}=await sb.auth.getSession();
-  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"&&mode!=="sb"&&s)enterSb(s)});
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"&&mode!=="sb"&&s)enterSb(s);
+    if(ev==="SIGNED_OUT"&&mode==="sb"){setSync("err","sessão expirou");banner("Sua sessão no Sumirus saiu. Entre de novo com o e-mail da Susailum: o que você mexer fica guardado aqui e sobe depois.")}
+    if(ev==="TOKEN_REFRESHED"&&mode==="sb")flushPending()});
   if(session){mode="sb";const c=LS.get(CKEY,null);if(c){KINDS.forEach(k=>{if(Array.isArray(c[k]))S[k]=c[k]});showApp()}enterSb(session)}else showLogin()}
 function showLogin(){setSync("local","faça login");$$(".view").forEach(v=>v.classList.remove("on"));$("#login").classList.add("on");$(".side").style.visibility="hidden";$("#newBtn").style.visibility="hidden";$("#palBtn").style.visibility="hidden"}
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=e.target.email.value.trim();$("#loginMsg").textContent="Enviando…";
@@ -1353,20 +1377,30 @@ $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const ema
   $("#loginMsg").textContent=error?"Não deu: "+error.message:"Pronto! Abra o e-mail e clique no link (confira o spam)."});
 async function enterSb(session){
   mode="sb";$("#logout").style.display="inline-flex";setSync("","sincronizando…");
-  const {data,error}=await sb.from("items").select("id,kind,data");
+  const {data,error}=await fetchAll();
   if(error){setSync("err","sem acesso");banner("Esse e-mail não tem acesso ao Sumirus. Entre com o e-mail cadastrado da dupla.");return}
   for(const k of KINDS)S[k]=[];
   data.forEach(r=>{if(S[r.kind])S[r.kind].push({...r.data,id:r.data.id||r.id.split(":").slice(1).join(":")})});
   if(!data.length){seedIfEmpty();await sb.from("items").upsert([...S.roadmap.map(x=>({id:"roadmap:"+x.id,kind:"roadmap",data:x})),...S.leads.map(x=>({id:"leads:"+x.id,kind:"leads",data:x}))])}
   // reaplica alterações que ficaram presas offline
   Object.values(pending).forEach(p=>{if(p.del)S[p.kind]=S[p.kind].filter(x=>x.id!==p.id);else if(S[p.kind]){const a=S[p.kind],i=a.findIndex(x=>x.id===p.obj.id);i>=0?a[i]=p.obj:a.push(p.obj)}});
-  cacheSave();showApp();setSync("on","sincronizado");flushPending();checkLegacy();
+  lastSync=Date.now();cacheSave();showApp();setSync("on","sincronizado");flushPending();checkLegacy();
   sb.channel("items").on("postgres_changes",{event:"*",schema:"public",table:"items"},p=>{
     const row=p.new&&p.new.id?p.new:p.old;if(!row||!row.id)return;const [kind,...rest]=String(row.id).split(":");const id=rest.join(":");if(!S[kind])return;
     if(p.eventType==="DELETE")S[kind]=S[kind].filter(x=>x.id!==id);
     else{const o={...p.new.data,id},a=S[kind],i=a.findIndex(x=>x.id===id);if(i>=0&&a[i].upd&&o.upd&&a[i].upd>o.upd)return;i>=0?a[i]=o:a.push(o)}
-    cacheSave();scheduleRender()}).subscribe(st=>{if(st==="SUBSCRIBED")setSync("on","sincronizado · ao vivo")});
+    cacheSave();scheduleRender()}).subscribe(st=>{if(st==="SUBSCRIBED")setSync("on","sincronizado · ao vivo");else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){setSync("err","reconectando…");setTimeout(resync,4000)}});
 }
+// busca tudo em páginas de 1000 (o Supabase corta em 1000 linhas por consulta)
+async function fetchAll(){let all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from("items").select("id,kind,data").order("id").range(from,from+999);if(error)return{error};all=all.concat(data||[]);if(!data||data.length<1000)break}return{data:all}}
+// a aba fica aberta o dia todo e as rotinas gravam de outro lugar: de tempos em tempos puxa o banco de novo
+let lastSync=0,resyncing=false;
+async function resync(){if(mode!=="sb"||!sb||resyncing||drawer.open||dragOn)return;resyncing=true;try{const {data,error}=await fetchAll();if(error)return;
+  const N={};KINDS.forEach(k=>N[k]=[]);data.forEach(r=>{if(N[r.kind])N[r.kind].push({...r.data,id:r.data.id||r.id.split(":").slice(1).join(":")})});
+  Object.values(pending).forEach(p=>{if(p.del)N[p.kind]=(N[p.kind]||[]).filter(x=>x.id!==p.id);else if(N[p.kind]){const a=N[p.kind],i=a.findIndex(x=>x.id===p.obj.id);i>=0?a[i]=p.obj:a.push(p.obj)}});
+  KINDS.forEach(k=>S[k]=N[k]);lastSync=Date.now();cacheSave();scheduleRender();if(!Object.keys(pending).length)setSync("on","sincronizado · ao vivo")}finally{resyncing=false}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastSync>60000)resync()});
+setInterval(()=>{if(!document.hidden&&Date.now()-lastSync>4*60000)resync()},60000);
 $("#logout").addEventListener("click",async()=>{if(sb){await sb.auth.signOut();localStorage.removeItem(CKEY);location.reload()}});
 
 /* ================= toasts / efeitos ================= */
@@ -1703,25 +1737,49 @@ function openDrawer(kind,id,preset){
   const it=id?S[kind].find(x=>x.id===id)||(kind==="modelos"?templates().find(m=>m.id===id):null):null;
   if(id&&!it)return;
   drawer.kind=kind;drawer.isNew=!it;drawer.it=it?JSON.parse(JSON.stringify(it)):(kind==="cards"?mkCard(preset):{id:uid(),...(kind==="leads"?{stage:"fila",platform:"Direto",owner:ME,date:today(),currency:"BRL"}:kind==="clientes"?{status:"ativo",since:today()}:{name:"",check:[]}),...(preset||{})});
-  drawer.open=true;$("#dKind").textContent=(drawer.isNew?"Nova ":"")+KLAB[kind].toLowerCase().replace(/^./,c=>c.toUpperCase());
+  drawer.open=true;drawer.created=false;$("#dKind").textContent=(drawer.isNew?(kind==="clientes"||kind==="modelos"?"Novo ":"Nova "):"")+KLAB[kind].toLowerCase().replace(/^./,c=>c.toUpperCase());
+  $("#drawer").classList.toggle("narrow",kind==="modelos");
   setSaved(drawer.isNew?"":"salvo","ok");
   ({cards:drawCard,leads:drawLead,clientes:drawClient,modelos:drawTpl})[kind]();
   $("#drawer").classList.add("on");$("#ov").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
-  setTimeout(()=>{const t=$("#dBody .ttl");if(t&&drawer.isNew)t.focus()},260)}
-function closeDrawer(){if(!drawer.open)return;flushDrawer();drawer.open=false;drawer.refreshRel=null;$("#drawer").classList.remove("on");$("#ov").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true")}
+  $("#dBody").scrollTop=0;setTimeout(()=>{const t=$("#dBody .ttl");if(t&&drawer.isNew)t.focus()},260)}
+function closeDrawerUI(){drawer.refreshRel=null;$("#drawer").classList.remove("on");$("#ov").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true")}
+function closeDrawer(){if(!drawer.open)return;
+  // ficha nova sem nome mas com coisa preenchida: não some calada
+  if(drawer.isNew&&drawer.it){fieldsInto(drawer.it);const o=drawer.it;if(!(o.title||o.name||"").trim()&&[o.client,o.note,o.email,o.wpp,o.due,o.proposal].some(v=>String(v||"").trim())){titleHint("Falta o nome pra salvar. Escreva o nome ou clique em Cancelar.");$("#dBody").scrollTop=0;$("#dBody .ttl")?.focus();return}}
+  flushDrawer();drawer.open=false;closeDrawerUI()}
 function setSaved(t,cls){const s=$("#dSaved");s.className="saved "+(cls||"");s.innerHTML=t==="salvo"?ic("check",14)+"salvo":t==="salvando"?"salvando…":esc(t)}
 function fieldsInto(o){$$("#dBody [data-f]").forEach(i=>{const k=i.dataset.f;if(!drawer.isNew&&(k==="col"||k==="stage"))return;let v=i.type==="checkbox"?i.checked:i.value;
   if(i.dataset.t==="num")v=num(v);if(i.dataset.t==="tags")v=String(v).split(",").map(s=>s.trim().replace(/^#/,"")).filter(Boolean);o[k]=v})}
 function autosave(now){clearTimeout(drawer.t);setSaved("salvando");drawer.t=setTimeout(doSave,now?0:650)}
 function flushDrawer(){if(drawer.t){clearTimeout(drawer.t);drawer.t=0;doSave()}}
-async function doSave(){drawer.t=0;if(!drawer.open&&!drawer.it)return;const k=drawer.kind,o=drawer.it;fieldsInto(o);
-  if(k==="cards"){const cur=S.cards.find(x=>x.id===o.id);if(cur&&Array.isArray(cur.timeLog)){o.timeLog=cur.timeLog;o.timeMin=cur.timeMin}if(cur&&Array.isArray(cur.arts))o.arts=cur.arts}
-  const title=(o.title||o.name||"").trim();if(!title){setSaved("dê um nome pra salvar","err");return}
-  if(k==="leads"&&o.link&&!safeUrl(o.link))o.link="";
-  if(k==="cards"&&o.valueAuto!==false&&hasQty(o))o.value=calcValue(o);
-  if(drawer.isNew){hist(o,"criada");if(k==="cards"){const inCol=S.cards.filter(x=>x.col===o.col);o.order=inCol.length?Math.min(...inCol.map(ordOf).filter(isFinite).concat([1000]))-1000:1000;if(o.client&&cfg().auto.cliente){const cl=await ensureClient(o.client);if(cl)o.clientId=cl.id}}}
-  drawer.isNew=false;$("#dKind").textContent=KLAB[k];
-  await save(k,o);setSaved(Object.keys(pending).length?"sem internet, salvo aqui":"salvo",Object.keys(pending).length?"err":"ok");updateCalc()}
+let saveChain=Promise.resolve();
+function titleHint(msg){const h=$("#dBody .mtop .hint");if(h){h.textContent=msg||h.dataset.def||"";h.classList.toggle("err",!!msg)}const t=$("#dBody .ttl");if(t&&msg){t.classList.remove("bad");void t.offsetWidth;t.classList.add("bad")}}
+function doSave(){drawer.t=0;const k=drawer.kind,o=drawer.it;if(!o)return Promise.resolve(false);
+  if(drawer.open)fieldsInto(o); // lê a tela agora, antes de qualquer espera
+  const title=(o.title||o.name||"").trim();if(!title){setSaved("falta o nome","err");return Promise.resolve(false)}
+  titleHint("");
+  const wasNew=drawer.isNew;if(wasNew){drawer.isNew=false;drawer.created=true;$("#dKind").textContent=KLAB[k]}
+  const run=async()=>{
+    if(k==="cards"){const cur=S.cards.find(x=>x.id===o.id);if(cur&&Array.isArray(cur.timeLog)){o.timeLog=cur.timeLog;o.timeMin=cur.timeMin}if(cur&&Array.isArray(cur.arts))o.arts=cur.arts}
+    if(k==="leads"&&o.link&&!safeUrl(o.link))o.link="";
+    if(k==="cards"&&o.valueAuto!==false&&hasQty(o))o.value=calcValue(o);
+    if(wasNew){hist(o,"criada");if(k==="cards"){const inCol=S.cards.filter(x=>x.col===o.col&&x.id!==o.id);o.order=inCol.length?Math.min(...inCol.map(ordOf).filter(isFinite).concat([1000]))-1000:1000;if(o.client&&cfg().auto.cliente){const cl=await ensureClient(o.client);if(cl)o.clientId=cl.id}}}
+    await save(k,{...o});
+    if(drawer.it===o){const off=Object.keys(pending).length;setSaved(off?"sem conexão, guardado aqui":"salvo",off?"err":"ok");updateCalc();if(wasNew&&drawer.open)redrawKeep()}
+    return true};
+  saveChain=saveChain.then(run,run).catch(e=>{console.error(e);setSaved("não salvou, tente de novo","err");return false});return saveChain}
+// redesenha a ficha sem perder o que está sendo digitado (usado quando a ficha nova vira ficha salva)
+function redrawKeep(){const a=document.activeElement,f=a&&a.dataset&&a.dataset.f,ss=f?a.selectionStart:null,se=f?a.selectionEnd:null,top=$("#dBody").scrollTop;
+  fieldsInto(drawer.it);({cards:drawCard,leads:drawLead,clientes:drawClient,modelos:drawTpl})[drawer.kind]();$("#dBody").scrollTop=top;
+  if(f){const n=$(`#dBody [data-f="${f}"]`);if(n){n.focus();try{n.setSelectionRange(ss,se)}catch(_){}}}}
+async function saveAndClose(){clearTimeout(drawer.t);drawer.t=0;const o=drawer.it,k=drawer.kind;if(!o)return;
+  if(drawer.open)fieldsInto(o);if(!(o.title||o.name||"").trim()){titleHint("Escreva o nome primeiro: é a única coisa obrigatória.");$("#dBody").scrollTop=0;$("#dBody .ttl")?.focus();return}
+  const ok=await doSave();if(ok===false)return;closeDrawer();toast((k==="cards"?"Demanda":k==="leads"?"Proposta":k==="clientes"?"Cliente":"Modelo")+" salva: "+(o.title||o.name))}
+function footHTML(left){const nw=drawer.isNew||drawer.created,noun={cards:"demanda",leads:"proposta",clientes:"cliente",modelos:"modelo"}[drawer.kind];
+  return `${nw?"":left}<span class="sp"></span>${nw?`<button class="btn ghost big" type="button" data-dact="cancel">Cancelar</button>`:""}<button class="btn red big" type="button" data-dact="savex">${ic("check",16)}${nw?"Criar "+noun:"Salvar e fechar"}</button>`}
+function mtop(field,val,ph,label,hint){return `<div class="mtop"><input class="ttl" data-f="${field}" value="${esc(val||"")}" placeholder="${esc(ph)}" aria-label="${esc(label)}"><span class="hint" data-def="${esc(hint)}">${esc(hint)}</span></div>`}
+const mc=(n,t,body,r)=>`<div class="mcard"><h4 class="mhd">${n?`<i>${n}</i>`:""}${t}${r?`<span class="r small">${r}</span>`:""}</h4>${body}</div>`;
 function updateCalc(){const el=$("#calcLine");if(!el||drawer.kind!=="cards")return;const o={...drawer.it};fieldsInto(o);const k=cfg();
   const parts=[num(o.qtdEst)&&`${num(o.qtdEst)} × ${brl(k.precoEst)}`,num(o.qtdAni)&&`${num(o.qtdAni)} × ${brl(k.precoAni)}`,num(o.qtdVid)&&`${num(o.qtdVid)} × ${brl(k.precoVid)}`].filter(Boolean);
   const auto=$("#dBody [data-f=valueAuto]").checked;const vi=$("#dBody [data-f=value]");vi.disabled=auto&&parts.length>0;if(auto&&parts.length)vi.value=calcValue(o);
@@ -1737,59 +1795,63 @@ function checkHTML(o){const ck=o.check||[],d=ck.filter(x=>x.done).length;
 function linksHTML(o){const ls=o.links||[];return `<div class="sect"><h4>${ic("link",14)} Arquivos e links</h4>${ls.map((x,i)=>`<div class="lk">${ic("link",14)}<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.t||x.url)}</a><button class="xb" type="button" data-lkdel="${i}" aria-label="Remover link">${ic("x",14)}</button></div>`).join("")}
   <div style="display:flex;gap:6px"><input class="inp" id="lkT" placeholder="Nome (ex.: Drive do cliente)" style="flex:1"><input class="inp" id="lkU" placeholder="https://…" style="flex:1.4"><button class="btn ghost sm" type="button" id="lkAdd">Add</button></div></div>`}
 function drawCard(){const o=drawer.it;const k=cfg();
-  $("#dBody").innerHTML=`<input class="ttl" data-f="title" value="${esc(o.title)}" placeholder="Nome da demanda" aria-label="Nome da demanda">
-  <div class="fr">${sel("col","Coluna",COLS.cards.map(c=>[c[0],c[1]]),o.col)}${sel("owner","Responsável",[["","Ninguém"],...PEOPLE.map(p=>[p,p])],o.owner)}${sel("prio","Prioridade",PRIOS,o.prio||"media")}</div>
-  <div class="fr"><label class="f">Cliente<input class="inp" data-f="client" list="dlClients" value="${esc(o.client)}" placeholder="Nome do cliente"></label>${inp("due","Prazo",o.due,"date")}${sel("recurring","Repete",RECUR,o.recurring||"")}</div>
-  ${inp("tags","Tags (separe por vírgula)",(o.tags||[]).join(", "),"text",'data-t="tags" placeholder="social, motion, urgente"')}
-  <div class="sect"><h4>${ic("wallet",14)} Quantidade e valor</h4><div class="fr">${inp("qtdEst","Artes estáticas",o.qtdEst||0,"number","min=0")}${inp("qtdAni","Artes animadas",o.qtdAni||0,"number","min=0")}${inp("qtdVid","Vídeos",o.qtdVid||0,"number","min=0")}${inp("value","Valor (R$)",o.value||0,"number","min=0")}</div>
-   <label class="tg" style="border:0;padding:0"><span class="tx"><b style="font-size:14px">Valor automático</b><span>Multiplica pelas tabelas dos Ajustes (${brl(k.precoEst)} / ${brl(k.precoAni)} / ${brl(k.precoVid)}).</span></span><input type="checkbox" class="sw" data-f="valueAuto"${o.valueAuto!==false?" checked":""}></label>
-   <div class="calc" id="calcLine"></div></div>
-  ${progressHTML(o)}
-  ${artsHTML(o)}
-  ${timeHTML(o)}
-  ${checkHTML(o)}
-  <div class="sect"><h4>Briefing e detalhes</h4><textarea class="inp" data-f="note" rows="5" placeholder="O que o cliente pediu, referências, tamanhos, textos…">${esc(o.note)}</textarea></div>
-  ${linksHTML(o)}
-  <div id="dRel"></div>
-  ${histHTML(o)}`;
-  $("#dFoot").innerHTML=`<button class="btn ghost sm" type="button" data-dact="dup">${ic("copy",14)}Duplicar</button><button class="btn ghost sm" type="button" data-dact="tpl">${ic("save",14)}Virar modelo</button><span class="sp"></span><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`;
+  $("#dBody").innerHTML=`${mtop("title",o.title,"Nome da demanda (ex.: 4 posts de dezembro)","Nome da demanda",drawer.isNew?"Só o nome é obrigatório. O resto dá pra completar depois.":"Tudo o que você mexe salva sozinho.")}
+  <div class="mgrid"><div class="mcol">
+   ${mc(1,"Pra quem e o quê",`<div class="fr"><label class="f">Cliente<input class="inp" data-f="client" list="dlClients" value="${esc(o.client)}" placeholder="Nome do cliente"></label>${inp("tags","Tags (vírgula)",(o.tags||[]).join(", "),"text",'data-t="tags" placeholder="social, motion, urgente"')}</div>
+    <label class="f">Briefing e detalhes<textarea class="inp" data-f="note" rows="6" placeholder="O que o cliente pediu, referências, tamanhos, textos…">${esc(o.note)}</textarea></label>`)}
+   <div class="mcard">${checkHTML(o)}</div>
+   <div class="mcard">${artsHTML(o)}</div>
+   <div class="mcard">${linksHTML(o)}</div>
+  </div><div class="mcol mside">
+   ${mc(2,"Andamento",`<div class="fr">${sel("col","Coluna",COLS.cards.map(c=>[c[0],c[1]]),o.col)}${sel("owner","Responsável",[["","Ninguém"],...PEOPLE.map(p=>[p,p])],o.owner)}${sel("prio","Prioridade",PRIOS,o.prio||"media")}${inp("due","Prazo",o.due,"date")}</div>${sel("recurring","Repete",RECUR,o.recurring||"")}`)}
+   ${mc(3,"Quantidade e valor",`<div class="fr">${inp("qtdEst","Estáticas",o.qtdEst||0,"number","min=0")}${inp("qtdAni","Animadas",o.qtdAni||0,"number","min=0")}${inp("qtdVid","Vídeos",o.qtdVid||0,"number","min=0")}${inp("value","Valor (R$)",o.value||0,"number","min=0")}</div>
+    <label class="tg" style="border:0;padding:0"><span class="tx"><b style="font-size:14px">Valor automático</b><span>${brl(k.precoEst)} / ${brl(k.precoAni)} / ${brl(k.precoVid)} pelos Ajustes.</span></span><input type="checkbox" class="sw" data-f="valueAuto"${o.valueAuto!==false?" checked":""}></label>
+    <div class="calc" id="calcLine"></div>`)}
+   <div class="mcard">${progressHTML(o)}</div>
+   <div class="mcard">${timeHTML(o)}</div>
+   <div id="dRel"></div>
+   ${histHTML(o)}
+  </div></div>`;
+  $("#dFoot").innerHTML=footHTML(`<button class="btn ghost sm" type="button" data-dact="dup">${ic("copy",14)}Duplicar</button><button class="btn ghost sm" type="button" data-dact="tpl">${ic("save",14)}Virar modelo</button><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`);
   updateCalc();drawer.refreshRel=()=>{const r=S.caixa.find(x=>x.cardId===o.id);$("#dRel").innerHTML=r?`<div class="sect"><h4>No caixa</h4><div class="rel"><button type="button" data-goto="caixa">${ic("wallet",14)}${esc(r.desc)} · ${brl(r.value)} <span class="chip ${r.status==="receber"?"warn":"ok"}" style="margin-left:auto">${r.status==="receber"?"a receber":"pago"}</span></button></div></div>`:""};drawer.refreshRel()}
 function drawLead(){const o=drawer.it;
-  $("#dBody").innerHTML=`<input class="ttl" data-f="title" value="${esc(o.title)}" placeholder="Pedido / cliente" aria-label="Pedido">
-  <div class="fr">${sel("stage","Etapa",COLS.leads.map(c=>[c[0],c[1]]),o.stage||"fila")}${sel("platform","Origem",PLATS,o.platform||"Direto")}${sel("owner","Quem acompanha",[["","Ninguém"],...PEOPLE.map(p=>[p,p])],o.owner)}</div>
-  <div class="fr">${inp("value","Valor da oferta",o.value||0,"number","min=0")}${sel("currency","Moeda",[["BRL","R$"],["USD","US$"]],o.currency||"BRL")}${inp("monthly","Mensal proposto (R$)",o.monthly||0,"number","min=0")}</div>
-  <div class="fr">${inp("date","Enviada em",o.date,"date")}${inp("closes","Pedido fecha em",o.closes,"date")}${inp("next","2º contato em",o.next,"date")}</div>
-  <div class="fr">${inp("client","Cliente (nome)",o.client||"","text",'list="dlClients" placeholder="se for diferente do título"')}${inp("opensAt","Libera em (exclusivos)",o.opensAt||"","text",'placeholder="ex.: 07/12 05h"')}</div>
-  <div class="fr">${inp("wpp","WhatsApp (55DDD…)",o.wpp)}${inp("email","E-mail",o.email,"email")}</div>
-  ${inp("link","Link do pedido (https)",o.link,"url")}
-  <div class="sect"><h4>Texto da proposta enviada</h4><textarea class="inp" data-f="proposal" rows="6" placeholder="Cole aqui o que foi mandado, pra não repetir nada">${esc(o.proposal||"")}</textarea></div>
-  <div class="sect"><h4>Observações</h4><textarea class="inp" data-f="note" rows="3">${esc(o.note)}</textarea></div>
-  ${histHTML(o)}`;
+  $("#dBody").innerHTML=`${mtop("title",o.title,"Pedido ou empresa (ex.: Logo para hamburgueria)","Pedido",drawer.isNew?"Só o nome é obrigatório.":"Tudo o que você mexe salva sozinho.")}
+  <div class="mgrid"><div class="mcol">
+   ${mc(1,"Quem é",`<div class="fr">${inp("client","Cliente (nome)",o.client||"","text",'list="dlClients" placeholder="se for diferente do título"')}${inp("wpp","WhatsApp (55DDD…)",o.wpp)}${inp("email","E-mail",o.email,"email")}</div>${inp("link","Link do pedido, site ou Instagram (https)",o.link,"url")}`)}
+   ${mc(2,"O que foi mandado",`<textarea class="inp" data-f="proposal" rows="7" placeholder="Cole aqui o que foi mandado, pra não repetir nada">${esc(o.proposal||"")}</textarea><label class="f">Observações<textarea class="inp" data-f="note" rows="4">${esc(o.note)}</textarea></label>`)}
+  </div><div class="mcol mside">
+   ${mc(3,"Etapa",`<div class="fr">${sel("stage","Etapa",COLS.leads.map(c=>[c[0],c[1]]),o.stage||"fila")}${sel("platform","Origem",PLATS,o.platform||"Direto")}</div>${sel("owner","Quem acompanha",[["","Ninguém"],...PEOPLE.map(p=>[p,p])],o.owner)}`)}
+   ${mc(4,"Valores",`<div class="fr">${inp("value","Oferta",o.value||0,"number","min=0")}${sel("currency","Moeda",[["BRL","R$"],["USD","US$"]],o.currency||"BRL")}</div>${inp("monthly","Mensal proposto (R$)",o.monthly||0,"number","min=0")}`)}
+   ${mc(5,"Datas",`<div class="fr">${inp("date","Enviada em",o.date,"date")}${inp("next","2º contato",o.next,"date")}${inp("closes","Pedido fecha",o.closes,"date")}${inp("opensAt","Libera em",o.opensAt||"","text",'placeholder="07/12 05h"')}</div>`)}
+   ${histHTML(o)}
+  </div></div>`;
   const w=String(o.wpp||"").replace(/\D/g,"");
-  $("#dFoot").innerHTML=`${o.stage!=="fechado"?`<button class="btn red sm" type="button" data-dact="won">${ic("star",14)}Fechou!</button>`:""}${safeUrl(o.link)?`<a class="btn ghost sm" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener">${ic("link",14)}Abrir pedido</a>`:""}${w.length>=12?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(`Olá, tudo bem? Aqui é o ${o.owner&&o.owner!=="Os dois"?o.owner:ME}, da Susailum.`)}">${ic("zap",14)}WhatsApp</a>`:""}<span class="sp"></span><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`}
+  $("#dFoot").innerHTML=`${o.stage!=="fechado"?`<button class="btn red sm" type="button" data-dact="won">${ic("star",14)}Fechou!</button>`:""}${safeUrl(o.link)?`<a class="btn ghost sm" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener">${ic("link",14)}Abrir pedido</a>`:""}${w.length>=12?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(`Olá, tudo bem? Aqui é o ${o.owner&&o.owner!=="Os dois"?o.owner:ME}, da Susailum.`)}">${ic("zap",14)}WhatsApp</a>`:""}<button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`;
+  $("#dFoot").innerHTML=footHTML($("#dFoot").innerHTML)}
 function drawClient(){const o=drawer.it;
-  $("#dBody").innerHTML=`<input class="ttl" data-f="name" value="${esc(o.name)}" placeholder="Nome do cliente" aria-label="Nome do cliente">
-  <div class="fr">${inp("segment","Segmento",o.segment,"text",'placeholder="futebol, jurídico, gastronomia…"')}${sel("status","Status",[["ativo","Ativo"],["pausado","Pausado"],["encerrado","Encerrado"]],o.status||"ativo")}${inp("fee","Fee mensal (R$)",o.fee||0,"number","min=0")}</div>
-  <div class="fr">${inp("since","Cliente desde",o.since,"date")}${inp("renew","Renova / cobra dia",o.renew,"date")}</div>
-  <div class="sect"><h4>${ic("doc",14)} Dados pra nota e recibo</h4><div class="fr">${sel("tipo","Tipo",[["","Não sei"],["PF","Pessoa física"],["PJ","Empresa (PJ)"]],o.tipo||"")}${inp("doc","CPF / CNPJ",o.doc)}${inp("cidade","Cidade",o.cidade,"text",'placeholder="São Paulo/SP"')}</div>
-   <label class="tg" style="border:0;padding:0"><span class="tx"><b style="font-size:14px">Pede nota fiscal</b><span>As entradas desse cliente entram sozinhas em "notas a emitir".</span></span><input type="checkbox" class="sw" data-f="pedeNF"${o.pedeNF?" checked":""}></label></div>
-  <div class="fr">${inp("wpp","WhatsApp",o.wpp)}${inp("email","E-mail",o.email,"email")}${inp("insta","Instagram",o.insta,"text",'placeholder="@perfil"')}</div>
-  ${inp("site","Site / portfólio (https)",o.site,"url")}
-  ${briefHTML(o)}
-  <div class="sect"><h4>Notas</h4><textarea class="inp" data-f="note" rows="4" placeholder="Como gosta de aprovar, tom de voz, quem decide…">${esc(o.note)}</textarea></div>
-  <div id="dRel"></div>${histHTML(o)}`;
-  $("#dFoot").innerHTML=`<button class="btn red sm" type="button" data-dact="cardFor">${ic("plus",14)}Nova demanda</button><span class="sp"></span><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`;
+  $("#dBody").innerHTML=`${mtop("name",o.name,"Nome do cliente","Nome do cliente",drawer.isNew?"Só o nome é obrigatório.":"Tudo o que você mexe salva sozinho.")}
+  <div class="mgrid"><div class="mcol">
+   ${mc(1,"Contato",`<div class="fr">${inp("wpp","WhatsApp",o.wpp)}${inp("email","E-mail",o.email,"email")}${inp("insta","Instagram",o.insta,"text",'placeholder="@perfil"')}</div>${inp("site","Site / portfólio (https)",o.site,"url")}`)}
+   <div class="mcard">${briefHTML(o)}</div>
+   ${mc(2,"Notas",`<textarea class="inp" data-f="note" rows="4" placeholder="Como gosta de aprovar, tom de voz, quem decide…">${esc(o.note)}</textarea>`)}
+  </div><div class="mcol mside">
+   ${mc(3,"Situação",`<div class="fr">${inp("segment","Segmento",o.segment,"text",'placeholder="futebol, jurídico…"')}${sel("status","Status",[["ativo","Ativo"],["pausado","Pausado"],["encerrado","Encerrado"]],o.status||"ativo")}${inp("fee","Fee mensal (R$)",o.fee||0,"number","min=0")}${inp("since","Cliente desde",o.since,"date")}</div>${inp("renew","Renova / cobra dia",o.renew,"date")}`)}
+   ${mc(4,"Nota e recibo",`<div class="fr">${sel("tipo","Tipo",[["","Não sei"],["PF","Pessoa física"],["PJ","Empresa (PJ)"]],o.tipo||"")}${inp("doc","CPF / CNPJ",o.doc)}</div>${inp("cidade","Cidade",o.cidade,"text",'placeholder="São Paulo/SP"')}
+    <label class="tg" style="border:0;padding:0"><span class="tx"><b style="font-size:14px">Pede nota fiscal</b><span>As entradas entram em "notas a emitir".</span></span><input type="checkbox" class="sw" data-f="pedeNF"${o.pedeNF?" checked":""}></label>`)}
+   <div id="dRel"></div>${histHTML(o)}
+  </div></div>`;
+  $("#dFoot").innerHTML=footHTML(`<button class="btn ghost sm" type="button" data-dact="cardFor">${ic("plus",14)}Nova demanda</button><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}Excluir</button>`);
   drawer.refreshRel=()=>{if(drawer.isNew){$("#dRel").innerHTML="";return}const s=clientStats(o);
     $("#dRel").innerHTML=`<div class="stat" style="margin:0"><div><b>${brl(s.paid)}</b><span>recebido</span></div><div><b>${brl(s.open)}</b><span>a receber</span></div><div><b>${s.cards.length}</b><span>demandas</span></div></div>
     <div class="sect"><h4>Demandas</h4><div class="rel">${s.cards.sort(sortCol).map(c=>`<button type="button" data-open="cards" data-id="${esc(c.id)}"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${COLS.cards.find(x=>x[0]===c.col)?.[2]||"#999"}"></span>${esc(c.title)}<span class="muted small" style="margin-left:auto">${esc(colName("cards",c.col))}</span></button>`).join("")||`<span class="small muted">Nenhuma ainda.</span>`}</div></div>
     ${s.leads.length?`<div class="sect"><h4>Propostas</h4><div class="rel">${s.leads.map(l=>`<button type="button" data-open="leads" data-id="${esc(l.id)}">${esc(l.title)}<span class="muted small" style="margin-left:auto">${esc(colName("leads",l.stage||"fila"))}</span></button>`).join("")}</div></div>`:""}`};drawer.refreshRel()}
 function drawTpl(){const o=drawer.it;
-  $("#dBody").innerHTML=`<input class="ttl" data-f="name" value="${esc(o.name)}" placeholder="Nome do modelo" aria-label="Nome do modelo">
+  $("#dBody").innerHTML=`${mtop("name",o.name,"Nome do modelo","Nome do modelo","Modelos viram demanda com um clique.")}
   <div class="fr">${inp("qtdEst","Estáticas",o.qtdEst||0,"number","min=0")}${inp("qtdAni","Animadas",o.qtdAni||0,"number","min=0")}${inp("qtdVid","Vídeos",o.qtdVid||0,"number","min=0")}${inp("dias","Prazo (dias)",o.dias||0,"number","min=0")}</div>
   <div class="fr">${sel("recurring","Repete",RECUR,o.recurring||"")}${inp("tags","Tags",(o.tags||[]).join(", "),"text",'data-t="tags"')}</div>
   <div class="sect"><h4>Checklist (um item por linha)</h4><textarea class="inp" id="tplCk" rows="9">${esc((o.check||[]).join("\n"))}</textarea></div>
   <div class="sect"><h4>Briefing padrão</h4><textarea class="inp" data-f="note" rows="3">${esc(o.note||"")}</textarea></div>`;
-  $("#dFoot").innerHTML=`<button class="btn red sm" type="button" data-usetpl="${esc(o.id)}">${ic("plus",14)}Criar demanda com este modelo</button><span class="sp"></span><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}${String(o.id).startsWith("m-def-")?"Esconder":"Excluir"}</button>`}
+  $("#dFoot").innerHTML=footHTML(`<button class="btn ghost sm" type="button" data-usetpl="${esc(o.id)}">${ic("plus",14)}Criar demanda com este modelo</button><button class="btn ghost sm" type="button" data-dact="del" style="color:var(--red)">${ic("trash",14)}${String(o.id).startsWith("m-def-")?"Esconder":"Excluir"}</button>`)}
 $("#dBody").addEventListener("input",e=>{const t=e.target;
   if(t.id==="tplCk"){drawer.it.check=t.value.split("\n").map(s=>s.trim()).filter(Boolean);autosave();return}
   if(t.closest("[data-ck]")&&t.type==="text"){const it=drawer.it.check.find(x=>x.id===t.closest("[data-ck]").dataset.ck);if(it){it.t=t.value;autosave()}return}
@@ -1811,7 +1873,10 @@ $("#dBody").addEventListener("click",e=>{
   const d=e.target.closest("[data-ckdel]");if(d){const id=d.closest("[data-ck]").dataset.ck;fieldsInto(drawer.it);drawer.it.check=drawer.it.check.filter(x=>x.id!==id);drawCard();autosave(true);return}
   if(e.target.closest("#lkAdd")){const u=safeUrl($("#lkU").value);if(!u){toast("O link precisa começar com https://");return}fieldsInto(drawer.it);(drawer.it.links=drawer.it.links||[]).push({t:$("#lkT").value.trim()||u.replace(/^https:\/\//,"").slice(0,40),url:u});drawCard();autosave(true);return}
   const ld=e.target.closest("[data-lkdel]");if(ld){fieldsInto(drawer.it);drawer.it.links.splice(+ld.dataset.lkdel,1);drawCard();autosave(true)}});
-$("#dFoot").addEventListener("click",async e=>{const b=e.target.closest("[data-dact]");if(!b)return;const a=b.dataset.dact,o=drawer.it,k=drawer.kind;flushDrawer();
+$("#dFoot").addEventListener("click",async e=>{const b=e.target.closest("[data-dact]");if(!b)return;const a=b.dataset.dact,o=drawer.it,k=drawer.kind;
+  if(a==="savex"){await saveAndClose();return}
+  if(a==="cancel"){clearTimeout(drawer.t);drawer.t=0;if(drawer.created){drawer.open=false;closeDrawerUI();await remove(k,o.id);toast("Descartada")}else{drawer.t=0;drawer.it=null;drawer.open=false;closeDrawerUI()}return}
+  flushDrawer();
   if(a==="del"){if(drawer.isNew){closeDrawer();return}closeDrawer();if(k==="modelos"&&String(o.id).startsWith("m-def-")){await save("modelos",{...o,hidden:true});toast("Modelo escondido");return}await delWithUndo(k,o.id,KLAB[k]);return}
   if(a==="dup"){const c=await createCard({...o,id:undefined,title:o.title+" (cópia)",history:[],check:(o.check||[]).map(x=>({...x,id:uid(),done:false})),recurNext:"",col:"entrada"},{silent:true});openDrawer("cards",c.id);toast("Duplicada");return}
   if(a==="tpl"){const m={id:"m-"+uid(),name:o.title,qtdEst:o.qtdEst,qtdAni:o.qtdAni,qtdVid:o.qtdVid,dias:isD(o.due)?Math.max(1,diffDays(today(),o.due)):7,recurring:o.recurring,tags:o.tags,check:(o.check||[]).map(x=>x.t),note:o.note};await save("modelos",m);toast("Modelo salvo: "+m.name,{action:{label:"Ver",fn:()=>openDrawer("modelos",m.id)}});return}
