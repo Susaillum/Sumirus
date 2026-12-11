@@ -1485,7 +1485,9 @@ function renderRecado(){
   $("#recDate").textContent="Recado da coruja · "+fmtD(String(r.date||""));
   $("#recTitle").textContent=r.title||"Recado";
   $("#recBody").innerHTML=String(r.body||"").split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")+
-    (Array.isArray(r.todo)&&r.todo.length?`<ol>${r.todo.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"")+
+    (Array.isArray(r.feito)&&r.feito.length?`<div class="small" style="font-weight:900;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin:10px 0 4px">O que a coruja fez</div><ul>${r.feito.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+
+    (Array.isArray(r.todo)&&r.todo.length?`<div class="small" style="font-weight:900;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin:10px 0 4px">Pra vocês</div><ol>${r.todo.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"")+
+    (Array.isArray(r.lista)&&r.lista.length?`<div class="small" style="font-weight:900;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin:10px 0 4px">Possíveis clientes</div><ul class="reclist">${r.lista.slice(0,15).map(x=>`<li><b>${safeUrl(x.link)?`<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.n||"")}</a>`:esc(x.n||"")}</b>${x.s?` · ${esc(x.s)}`:""}${x.c?` <span style="opacity:.8">— ${esc(x.c)}</span>`:""}</li>`).join("")}</ul>`:"")+
     (Array.isArray(r.fontes)&&r.fontes.length?`<div class="src">Fontes: ${r.fontes.filter(f=>safeUrl(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t||"link")}</a>`).join("")}</div>`:"");
   $("#recOld").innerHTML=rs.length>1?`<details style="margin-top:10px"><summary class="small" style="cursor:pointer;font-weight:800">Recados anteriores (${rs.length-1})</summary>${rs.slice(1,12).map(o=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)"><b>${esc(fmtD(String(o.date||"")))}</b> · ${esc(o.title||"")}</div>`).join("")}</details>`:"";
 }
